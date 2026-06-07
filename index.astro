@@ -1,0 +1,31 @@
+---
+// src/pages/index.astro
+// This page loads the React calendar app with Firebase config injected from env vars
+import Calendar from '../components/Calendar';
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Content Command Center</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <!-- Tailwind CDN — same as the artifact used -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Inject Firebase config from Astro env vars so the React component can read it
+    window.__FIREBASE_CONFIG__ = {
+      apiKey:            import.meta.env.PUBLIC_FIREBASE_API_KEY,
+      authDomain:        import.meta.env.PUBLIC_FIREBASE_AUTH_DOMAIN,
+      projectId:         import.meta.env.PUBLIC_FIREBASE_PROJECT_ID,
+      storageBucket:     import.meta.env.PUBLIC_FIREBASE_STORAGE_BUCKET,
+      messagingSenderId: import.meta.env.PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
+      appId:             import.meta.env.PUBLIC_FIREBASE_APP_ID,
+    };
+    window.__APP_ID__ = 'content-calendar-app';
+  </script>
+</head>
+<body class="bg-slate-50">
+  <Calendar client:only="react" />
+</body>
+</html>
